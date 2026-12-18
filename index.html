@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KHMER BOOST - 24/7 Service</title>
+    <!-- Font Awesome សម្រាប់ Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0091b2;
+            --primary-dark: #006f8a;
+            --primary-light: #22b8da;
+            --bg-color: #eef3f7;
+            --card-bg: #eef3f7;
+            --text-dark: #1e293b;
+            --text-teal: #0088a9;
+            --shadow-light: #ffffff;
+            --shadow-dark: #cdd6df;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #dce4ec;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        /* ផ្ទៃ App ទំហំទូរស័ព្ទ */
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-color);
+            border-radius: 32px;
+            padding: 20px 18px 30px;
+            box-shadow: 
+                14px 14px 28px rgba(163, 177, 198, 0.7),
+                -14px -14px 28px rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* === HEADER SECTION === */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .brand-card {
+            flex: 1;
+            background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+            border-radius: 20px;
+            padding: 10px 14px 10px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            box-shadow: 
+                0 10px 20px rgba(0, 145, 178, 0.35),
+                inset 0 2px 3px rgba(255, 255, 255, 0.4),
+                inset 0 -3px 6px rgba(0, 82, 102, 0.4);
+        }
+
+        .badge-247 {
+            position: absolute;
+            top: 6px;
+            right: 12px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #b8e9ff 0%, #ffffff 65%, #7fb800 66%, #5f8c00 100%);
+            border: 3px solid #d4f8a4;
+            box-shadow: 
+                0 4px 10px rgba(0,0,0,0.2),
+                inset 0 2px 4px rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ពពកតូចក្នុង Logo */
+        .logo-circle::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            width: 18px;
+            height: 7px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .brand-text h1 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            margin-top: 6px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.18);
+        }
+
+        .brand-text p {
+            color: #e0f7fa;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* Menu Account Button */
+        .menu-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px 6px;
+            border-radius: 16px;
+            background: var(--bg-color);
+            box-shadow: 
+                6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .menu-btn:active {
+            box-shadow: 
+                inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+            transform: scale(0.95);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 11px);
+            grid-gap: 4px;
+        }
+
+        .menu-grid span {
+            width: 11px;
+            height: 11px;
+            background: linear-gradient(145deg, #2d3748, #0f172a);
+            border-radius: 3px;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+        }
+
+        .menu-btn span.label {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-teal);
+            white-space: nowrap;
+        }
+
+        /* === SERVICE SHOP SECTION === */
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-teal);
+            margin-bottom: 10px;
+            padding-left: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .service-shop-box {
+            background: var(--bg-color);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 
+                inset 5px 5px 10px var(--shadow-dark),
+                inset -5px -5px 10px var(--shadow-light);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .platform-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .platform-btn.tiktok {
+            background: linear-gradient(145deg, #1f1f1f, #000000);
+            color: #ffffff;
+            box-shadow: 
+                0 8px 15px rgba(0, 0, 0, 0.3),
+                inset 0 2px 3px rgba(255, 255, 255, 0.25);
+            text-shadow: -2px -2px 0 #00f2ea, 2px 2px 0 #ff0050;
+        }
+
+        .platform-btn.facebook {
+            background: linear-gradient(145deg, #2b86ff, #0c5ecf);
+            color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 
+                0 8px 15px rgba(24, 119, 242, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.45);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .platform-btn.active {
+            transform: scale(1.08);
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* === FORM FIELDS === */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-teal);
+            margin-bottom: 8px;
+            padding-left: 8px;
+        }
+
+        .input-3d {
+            width: 100%;
+            height: 50px;
+            padding: 0 18px;
+            border: none;
+            border-radius: 25px;
+            background: #e1e8ef;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            box-shadow: 
+                inset 5px 5px 10px #c5cfd9,
+                inset -5px -5px 10px #f8fbfe;
+            transition: all 0.2s ease;
+            appearance: none;
+        }
+
+        .input-3d:focus {
+            box-shadow: 
+                inset 6px 6px 12px #bec9d4,
+                inset -6px -6px 12px #ffffff,
+                0 0 0 2px rgba(0, 145, 178, 0.25);
+        }
+
+        .input-3d[readonly] {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-teal);
+            pointer-events: none;
+            font-size: 12px;
+        }
+
+        /* === SUBMIT BUTTON 3D === */
+        .submit-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .btn-submit {
+            width: 72%;
+            height: 52px;
+            border: none;
+            border-radius: 26px;
+            background: linear-gradient(145deg, var(--primary-light), var(--primary-dark));
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 20px rgba(0, 145, 178, 0.4),
+                0 4px 0 #00556b,
+                inset 0 2px 4px rgba(255, 255, 255, 0.45);
+            transition: all 0.15s ease;
+        }
+
+        .btn-submit:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 4px 10px rgba(0, 145, 178, 0.3),
+                0 0 0 #00556b,
+                inset 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* សារជូនដំណឹងតូច */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="brand-card">
+                <span class="badge-247">24/7</span>
+                <div class="logo-circle"></div>
+                <div class="brand-text">
+                    <h1>KHMER BOOST</h1>
+                    <p>High quality · Safe · Fast</p>
+                </div>
+            </div>
+
+            <button class="menu-btn" onclick="showToast('Menu Account នឹងដាក់ឱ្យប្រើប្រាស់ឆាប់ៗ!')">
+                <div class="menu-grid">
+                    <span></span><span></span>
+                    <span></span><span></span>
+                </div>
+                <span class="label">Menu Account</span>
+            </button>
+        </div>
+
+        <!-- SERVICE SHOP -->
+        <div class="section-title">Service Shop</div>
+        <div class="service-shop-box">
+            <button type="button" class="platform-btn tiktok active" id="btn-tiktok" onclick="selectPlatform('tiktok')">
+                <i class="fab fa-tiktok"></i>
+            </button>
+            <button type="button" class="platform-btn facebook" id="btn-facebook" onclick="selectPlatform('facebook')">
+                <i class="fab fa-facebook-f"></i>
+            </button>
+        </div>
+
+        <!-- ORDER FORM -->
+        <form id="orderForm" onsubmit="handleOrder(event)">
+            <!-- Category (ទុកទទេសិនតាមការស្នើសុំ) -->
+            <div class="form-group">
+                <label class="form-label" for="category">
+                    <i class="fas fa-th-large"></i> Category
+                </label>
+                <div class="select-wrapper">
+                    <select id="category" class="input-3d">
+                        <option value="" selected disabled></option>
+                        <!-- បន្ថែមសេវាកម្មនៅទីនេះពេលក្រោយ -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Link -->
+            <div class="form-group">
+                <label class="form-label" for="link">
+                    <i class="fas fa-globe"></i> Link
+                </label>
+                <input type="url" id="link" class="input-3d" placeholder="">
+            </div>
+
+            <!-- Quantity -->
+            <div class="form-group">
+                <label class="form-label" for="quantity">
+                    Quantity
+                </label>
+                <input type="number" id="quantity" class="input-3d" placeholder="" min="0">
+            </div>
+
+            <!-- Charge -->
+            <div class="form-group">
+                <label class="form-label" for="charge">
+                    Charge
+                </label>
+                <input type="text" id="charge" class="input-3d" readonly placeholder="">
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-wrapper">
+                <button type="submit" class="btn-submit">Submit order</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let selectedPlatform = 'tiktok';
+
+        function selectPlatform(platform) {
+            selectedPlatform = platform;
+            document.getElementById('btn-tiktok').classList.toggle('active', platform === 'tiktok');
+            document.getElementById('btn-facebook').classList.toggle('active', platform === 'facebook');
+            showToast('បានជ្រើសរើស: ' + platform.toUpperCase());
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            showToast('ប្រព័ន្ធកំពុងរៀបចំទទួលការកម្ម៉ង់...');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
